@@ -316,70 +316,6 @@ html{
 	font-size: 14px;
 	line-height: 24px;
 }
-.lebel-form{
-	display: block;
-	padding-left: 18px;
-	padding-bottom: 12px;
-}
-.input-form {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: space-between;
-	width: 300px;
-}
-.input-form input{
-	width: 106px;
-	margin-bottom: 15px;
-	outline: 2px solid #000;
-	border: 0;
-	padding: 10px 15px;
-}
-.form-record p{
-	margin-bottom: 20px;
-}
-.form-record-btn {
-	margin-top: 5px;
-	width: 100%;
-	font-size: 14px;
-	line-height: 24px;
-}
-.input-form label {
-	display: block;
-	width: 140px;
-}
-.input-form input.is-invalid {
-	outline-color: #b00020;
-}
-.field-error {
-	display: block;
-	min-height: 1.2em;
-	margin: -8px 0 8px;
-	padding-left: 2px;
-	font-size: 12px;
-	line-height: 16px;
-	color: #b00020;
-	text-transform: none;
-	font-weight: 400;
-}
-.field-error[hidden] {
-	display: none;
-}
-.form-status {
-	margin: 0 0 16px;
-	font-size: 14px;
-	line-height: 20px;
-	text-transform: none;
-	font-weight: 700;
-}
-.form-status.is-error {
-	color: #b00020;
-}
-.form-status.is-success {
-	color: #1b6b2a;
-}
-.form-status[hidden] {
-	display: none;
-}
 .main-content{
 	margin-bottom: 65px;
 }
@@ -765,10 +701,6 @@ b{
 	}
 	.buttons-galary {
 		max-width: 100%;
-	}
-	.input-form {
-		width: 100%;
-		max-width: 320px;
 	}
 }
 
