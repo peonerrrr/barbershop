@@ -1,6 +1,6 @@
 body,
 html{
-	font-family: 'PT Sans Narrow', sans-serif;
+	font-family: 'PT Sans Narrow', 'Arial Narrow', sans-serif;
 	text-transform: uppercase;
 	font-weight: 700;
 
@@ -10,7 +10,11 @@ html{
 	color: #fff;
 	
 	background:#000;
-	background: url("../img/background-image.jpg") no-repeat;
+	background-image: url("../img/background-image.jpg");
+	background-repeat: no-repeat;
+	background-position: top center;
+	background-size: cover;
+	overflow-x: hidden;
 }
 .main-navigation {
 	display: flex;
@@ -19,7 +23,15 @@ html{
 }
 .logo {
 	order: 1;
-	margin-bottom: 70px;
+	margin: 0 0 70px;
+	padding: 0;
+	font-size: 0;
+	line-height: 0;
+}
+.logo img {
+	display: block;
+	max-width: min(371px, 90vw);
+	height: auto;
 }
 .main-navigation-wrapper {
 	display: flex;
@@ -30,8 +42,11 @@ html{
 }
 .center {
 	display: flex;
-	width: 940px;
-	margin: 0 10px;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 940px;
+	margin: 0 auto;
+	padding: 0 10px;
 	justify-content: space-between;
 }
 .nav-items {
@@ -131,14 +146,14 @@ html{
 	margin-bottom: 85px;
 
 }
-.advantages-li-item h3{
+.advantages-li-item h2{
 	font-size: 30px;
 	line-height: 42px;
 	margin: 0;
 	padding: 0;
 	margin-bottom: 60px;
 }
-.advantages-li-item h3::after{
+.advantages-li-item h2::after{
 	content: '';
 	position: absolute;
 
@@ -182,12 +197,71 @@ html{
 	padding-left: 10px;
 	list-style-type: none;
 }
-.wrapper-index h3{
+.wrapper-index h2{
 	margin: 0;
 	font-size: 30px;
 	line-height: 42px;
 	padding-top: 40px;
 	margin-bottom: 20px;
+}
+.content-stack {
+	flex-wrap: wrap;
+	gap: 24px 0;
+}
+.price-list,
+.shop-soon {
+	flex: 1 1 300px;
+	max-width: 100%;
+	box-sizing: border-box;
+}
+.price-list table {
+	width: 100%;
+	max-width: 360px;
+	border-collapse: collapse;
+	margin: 0 0 40px;
+	font-size: 14px;
+	line-height: 24px;
+}
+.price-list th,
+.price-list td {
+	border-bottom: 1px solid #000;
+	padding: 10px 8px;
+	text-align: left;
+}
+.price-list th:last-child,
+.price-list td:last-child {
+	text-align: right;
+	white-space: nowrap;
+}
+.shop-soon .soon-note {
+	max-width: 360px;
+	margin: 0 0 40px;
+	text-transform: none;
+	font-weight: 400;
+	font-size: 14px;
+	line-height: 22px;
+}
+.contacts-info a[href^="tel:"] {
+	color: inherit;
+	text-decoration: underline;
+}
+.social-soon {
+	display: block;
+	width: 100%;
+	height: 100%;
+	opacity: 0.55;
+	cursor: default;
+}
+.login-forgot {
+	display: inline-block;
+	margin-left: 80px;
+	font-size: 14px;
+	text-transform: none;
+	font-weight: 400;
+}
+.login-forgot em {
+	font-style: normal;
+	opacity: 0.7;
 }
 .wrapper-index p{
 	font-size: 14px;
@@ -233,7 +307,7 @@ html{
 	margin-bottom: 26px;
 	margin-top: 3px;
 }
-.contacts-info h3{
+.contacts-info h2{
 	margin-bottom: 24px;
 }
 .contacts-info .button {
@@ -333,8 +407,13 @@ html{
 	padding-top: 60px;
 }
 .footer-social{
-	margin-left: 80px;
-	margin-right: 240px;
+	margin-left: 40px;
+	margin-right: 40px;
+	flex-shrink: 0;
+}
+.main-footer .contacts,
+.owner-info {
+	min-width: 0;
 }
 b{
 	display: block;
@@ -357,14 +436,14 @@ b{
 	width: 43px;
 	height: 43px;
 } 
-.footer-social-items-li a{
+.footer-social-items-li a,
+.footer-social-items-li .social-soon {
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	width: 100%;
 	height: 100%;
 	line-height: 24px;
-	
 }
 .owner-info a{
 	font-size: 14px;
@@ -417,12 +496,16 @@ b{
 .login-form {
 	position: fixed;
 
+	box-sizing: border-box;
 	width: 460px;
+	max-width: calc(100vw - 40px);
 	height: 385px;
+	max-height: calc(100vh - 40px);
 	top: 50%;
 	left: 50%;
 	margin-left: -230px;
 	margin-top: -192px;
+	overflow: auto;
 	color: #000;	
 	background-color: #fff;
 }
@@ -611,5 +694,144 @@ b{
 		margin-left: 0;
 		height: 70vh;
 		margin-top: -35vh;
+	}
+	.login-form {
+		left: 20px;
+		right: 20px;
+		width: auto;
+		margin-left: 0;
+		height: auto;
+		margin-top: -192px;
+	}
+	.login-form input[type="text"],
+	.login-form input[type="password"] {
+		width: calc(100% - 100px);
+		max-width: 260px;
+	}
+}
+
+@media (max-width: 960px) {
+	.center {
+		flex-wrap: wrap;
+		gap: 16px 0;
+	}
+	.nav-items {
+		max-width: 100%;
+		justify-content: center;
+	}
+	.user-navigation {
+		width: 100%;
+		display: flex;
+		justify-content: center;
+	}
+	.user-navigation li {
+		margin-left: 0;
+	}
+	.advantages-items {
+		flex-wrap: wrap;
+		gap: 20px;
+	}
+	.advantages-li-item {
+		flex-basis: 260px;
+		margin-bottom: 40px;
+	}
+	.wrapper-index .center {
+		flex-direction: column;
+		align-items: stretch;
+	}
+	.center section {
+		flex-basis: auto;
+		padding-left: 40px;
+		padding-right: 40px;
+	}
+	.main-footer .center {
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		gap: 28px;
+	}
+	.footer-social {
+		margin-left: 0;
+		margin-right: 0;
+	}
+	.footer-social-items {
+		margin: 0 auto;
+	}
+	.galary-photos {
+		max-width: 100%;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 286 / 164;
+	}
+	.buttons-galary {
+		max-width: 100%;
+	}
+	.input-form {
+		width: 100%;
+		max-width: 320px;
+	}
+}
+
+@media (max-width: 480px) {
+	.logo {
+		margin-bottom: 36px;
+	}
+	.main-navigation-wrapper {
+		margin-bottom: 36px;
+	}
+	.nav-items a {
+		padding: 16px 12px;
+	}
+	.center section {
+		padding-left: 20px;
+		padding-right: 20px;
+	}
+	.advantages-li-item br {
+		display: none;
+	}
+	.wrapper-index p br {
+		display: none;
+	}
+	.advantages-li-item h2 {
+		font-size: 24px;
+		line-height: 32px;
+		margin-bottom: 48px;
+	}
+	.advantages-li-item h2::after {
+		top: 44px;
+	}
+	.wrapper-index h2 {
+		font-size: 24px;
+		line-height: 32px;
+		padding-top: 28px;
+	}
+	.close-btn {
+		right: 0;
+		top: -28px;
+	}
+	.map .close-btn {
+		right: 0;
+		top: -28px;
+	}
+	.login-form {
+		margin-top: -40vh;
+		padding-bottom: 20px;
+	}
+	.login-form h2,
+	.login-form span,
+	.login-form input[type="text"],
+	.login-form input[type="password"],
+	.login-checkbox,
+	.login-forgot {
+		margin-left: 24px;
+	}
+	.login-form input[type="text"],
+	.login-form input[type="password"] {
+		width: calc(100% - 48px);
+		max-width: none;
+	}
+	.login-modal::after,
+	.password-modal::after {
+		right: 36px;
 	}
 }

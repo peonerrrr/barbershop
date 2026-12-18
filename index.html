@@ -3,26 +3,32 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="Барбершоп «Бородинский» в Санкт-Петербурге: стрижки, борода, запись онлайн.">
 
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css?family=PT+Sans+Narrow:400,700&amp;subset=cyrillic" rel="stylesheet">
 
 	<title>Барбершоп «Бородинский»</title>
+	<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 	<link rel="stylesheet" href="style/normalize.css">
 	<link rel="stylesheet" href="style/style.css">
 </head>
 <body>
 	<header class="main-header">
-			<nav class="main-navigation">
-				<img class="logo" src="img/index-logo.svg" width="371"
-				height="155" alt="логотип">
+			<nav class="main-navigation" aria-label="Основная навигация">
+				<h1 class="logo">
+					<img src="img/index-logo.svg" width="371"
+					height="155" alt="Барбершоп «Бородинский»">
+				</h1>
 					<div class="main-navigation-wrapper">
 						<div class="center">
 							<ul class="nav-items">
-								<li><a href="#">Информация</a></li>
-								<li><a href="#">Новости</a></li>
-								<li><a href="#">Прайс-лист</a></li>
-								<li><a href="#">Магазин</a></li>
-								<li><a href="#">Контакты</a></li>
+								<li><a href="#info">Информация</a></li>
+								<li><a href="#news">Новости</a></li>
+								<li><a href="#price">Прайс-лист</a></li>
+								<li><a href="#shop">Магазин</a></li>
+								<li><a href="#contacts">Контакты</a></li>
 							</ul>
 							<ul class="user-navigation">
 								<li>
@@ -35,26 +41,26 @@
 	</header>
 
 <main class="main-content">
-		<section class="advantages">
+		<section id="info" class="advantages">
 				<ul class="center advantages-items">
 					<li class="advantages-li-item">
-						<h3>Быстро</h3>
+						<h2>Быстро</h2>
 						<p>МЫ ДЕЛАЕМ СВОЮ РАБОТУ БЫСТРО! ДВА ЧАСА ПРОЛЕТЯТ НЕЗАМЕТНО И ВЫ — СЧАСТЛИВЫЙ ОБЛАДАТЕЛЬ СТИЛЬНОЙ СТРИЖКИ-МИНУТКИ!</p>
 					</li>
 					<li class="advantages-li-item">
-						<h3>дорага</h3>
+						<h2>дорого</h2>
 						<p>ЗАБУДЬТЕ, КАК ВЫ СТРИГЛИСЬ РАНЬШЕ. <br> МЫ СДЕЛАЕМ ИЗ ВАС ЗВЕЗДУ ФУТБОЛА ИЛИ <br> КИНО!</p>
 					</li>
 					<li class="advantages-li-item">
-						<h3>багата</h3>
-						<p>НАШИ МАСТЕРА — ПРОФЕССИОНАЛЫ СВОЕГО <br> ДЕЛА И НЕ МОГУТ СТОИТЬ ДЕШЕВО. К ТОМУ ЖЕ, РАЗВЕ ЦЕНА НЕ ДАЕТ ОПРЕДЕЛЕНЫЙ СТАТУС?</p>
+						<h2>богато</h2>
+						<p>НАШИ МАСТЕРА — ПРОФЕССИОНАЛЫ СВОЕГО <br> ДЕЛА И НЕ МОГУТ СТОИТЬ ДЕШЕВО. К ТОМУ ЖЕ, РАЗВЕ ЦЕНА НЕ ДАЕТ ОПРЕДЕЛЁННЫЙ СТАТУС?</p>
 					</li>
 				</ul>
 		</section>
 	<div class="wrapper-index">
 		<div class="center">
-			<section class="news">
-				<h3>Новости</h3>
+			<section id="news" class="news">
+				<h2>Новости</h2>
 				<ul class="news-items">
 					<li>
 						<p>НАМ НАКОНЕЦ ЗАВЕЗЛИ ЯГЕРМАЙСТЕР! ТЕПЕРЬ ВЫ <br> МОЖЕТЕ ПРОПУСТИТЬ СТАКАНЧИК ВО ВРЕМЯ СТРИЖКИ</p>
@@ -65,11 +71,11 @@
 						<time datetime="2016-01-18">18 января</time>
 					</li>
 				</ul>
-				<a href="#" class="button">все новости</a>
+				<a href="#news" class="button">все новости</a>
 			</section>
 
 			<section class="galary" aria-label="Фотогалерея">
-				<h3>Фотогалерея</h3>
+				<h2>Фотогалерея</h2>
 				<img class="galary-photos" src="img/studio.jpg" alt="Интерьер барбершопа Бородинский">
 				<div class="buttons-galary">
 					<button type="button" class="button btn-prew" aria-label="Предыдущее фото">назад</button>
@@ -79,22 +85,61 @@
 		</div>
 	</div>
 	<div class="wrapper-index">
+		<div class="center content-stack">
+			<section id="price" class="price-list">
+				<h2>Прайс-лист</h2>
+				<table>
+					<caption class="visually-hidden">Цены на услуги барбершопа</caption>
+					<thead>
+						<tr>
+							<th scope="col">Услуга</th>
+							<th scope="col">Цена</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>Стрижка</td>
+							<td>1&nbsp;500&nbsp;₽</td>
+						</tr>
+						<tr>
+							<td>Стрижка бороды</td>
+							<td>900&nbsp;₽</td>
+						</tr>
+						<tr>
+							<td>Стрижка + борода</td>
+							<td>2&nbsp;100&nbsp;₽</td>
+						</tr>
+						<tr>
+							<td>Детская стрижка</td>
+							<td>1&nbsp;000&nbsp;₽</td>
+						</tr>
+					</tbody>
+				</table>
+			</section>
+
+			<section id="shop" class="shop-soon">
+				<h2>Магазин</h2>
+				<p class="soon-note">Скоро: средства для ухода и мерч барбершопа. Пока принимаем заказы только на стрижку через форму записи.</p>
+			</section>
+		</div>
+	</div>
+	<div class="wrapper-index">
 		<div class="center">
-			<section class="contacts-info">
-				<h3>Контактная информация</h3>
+			<section id="contacts" class="contacts-info">
+				<h2>Контактная информация</h2>
 				<p>БАРБЕРШОП «БОРОДИНСКИЙ»<br>
 				АДРЕС: Г. САНКТ-ПЕТЕРБУРГ, Б. КОНЮШЕННАЯ, Д. 19/8<br>
-				ТЕЛЕФОН: +7 (495) 666-02-66</p>
-				<p>ВРЕМЯ РАБОТЫ: <br> 
+				ТЕЛЕФОН: <a href="tel:+78126660266">+7 (812) 666-02-66</a></p>
+				<p>ВРЕМЯ РАБОТЫ: <br>
 				ПН—ПТ: С 10:00 ДО 22:00 <br>
 				СБ—ВС: С 10:00 ДО 19:00</p>
 				<a class="button contacts-info-btn" href="#map" data-open-map>как проехать</a>
-				<a class="button contacts-info-btn" href="#">обратная связь</a>
+				<a class="button contacts-info-btn" href="#booking">обратная связь</a>
 			</section>
 
-			<section class="form-record">
+			<section id="booking" class="form-record">
 				<form id="booking-form" name="booking" method="post" action="#" novalidate>
-					<h3>Записаться</h3>
+					<h2>Записаться</h2>
 					<p>УКАЖИТЕ ЖЕЛАЕМУЮ ДАТУ И ВРЕМЯ И МЫ СВЯЖЕМСЯ <br> С ВАМИ ДЛЯ ПОДТВЕРЖДЕНИЯ</p>
 					<p id="booking-form-status" class="form-status" role="status" aria-live="polite" hidden></p>
 					<div class="input-form">
@@ -123,28 +168,28 @@
 </main>
 
 	<footer class="main-footer">
-		<div class="center">	
+		<div class="center">
 			<p class="contacts">
 				БАРБЕРШОП «БОРОДИНСКИЙ» <br>
 				АДРЕС: Г. САНКТ-ПЕТЕРБУРГ, УЛ. Б. КОНЮШЕННАЯ, Д. 19/8 <br>
 				<a href="#map" data-open-map>КАК НАС НАЙТИ?</a> <br>
-				телефон: +7 (495) 666-02-66 
+				телефон: <a href="tel:+78126660266">+7 (812) 666-02-66</a>
 			</p>
 			<div class="footer-social">
 				<p><b>давайте дружить!</b></p>
 				<ul class="footer-social-items">
-					<li class="footer-social-items-li"><a href="#" class="vk" aria-label="Вконтакте"></a></li>
-					<li class="footer-social-items-li"><a href="#" class="facebook" aria-label="Facebook"></a></li>
-					<li class="footer-social-items-li"><a href="#" class="instagram" aria-label="Instagram"></a></li>
+					<li class="footer-social-items-li"><span class="vk social-soon" role="img" aria-label="Вконтакте — скоро" title="Скоро"></span></li>
+					<li class="footer-social-items-li"><span class="facebook social-soon" role="img" aria-label="Facebook — скоро" title="Скоро"></span></li>
+					<li class="footer-social-items-li"><span class="instagram social-soon" role="img" aria-label="Instagram — скоро" title="Скоро"></span></li>
 				</ul>
 			</div>
 			<div class="owner-info">
 				<p><b>разработано:</b>
-					<a href="#" class="button">Гриневич Илья</a>
+					<a href="https://github.com/peonerrrr" class="button" rel="noopener noreferrer">Гриневич Илья</a>
 				</p>
 			</div>
 		</div>
-	</footer>	
+	</footer>
 	<section class="login-form" role="dialog" aria-modal="true" aria-labelledby="login-title">
 		<button type="button" class="close-btn" aria-label="Закрыть окно входа"></button>
 		<form action="#" method="post" onsubmit="return false;">
@@ -162,7 +207,7 @@
 					<span class="checkbox-indicator"></span>
 				запомните меня
 			</label>
-			<a href="#">я забыл пароль</a>
+			<span class="login-forgot">я забыл пароль <em>(скоро)</em></span>
 			<button type="submit">войти</button>
 		</form>
 	</section>
