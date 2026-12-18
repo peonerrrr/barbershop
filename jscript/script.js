@@ -242,11 +242,57 @@
   }
 
   /**
-   * Hook for channel delivery (webhook/mailto) — filled by integration task.
-   * Receives a plain object with date, time, name, phone.
+   * Канал доставки заявок (техбриф DEV-157):
+   * formspreeEndpoint — FORMSPREE_ENDPOINT, webhook Formspree (основной канал);
+   * mailto — BOOKING_MAILTO, fallback, пока endpoint не заведён (DEV-164).
+   * Значения подставляются сюда после появления секретов в Paperclip Secrets.
    */
-  window.barbershopSubmitBooking = window.barbershopSubmitBooking || function () {
-    return Promise.resolve({ ok: true, deferred: true });
+  var bookingDelivery = {
+    formspreeEndpoint: '',
+    mailto: ''
+  };
+  window.BARBERSHOP_DELIVERY = bookingDelivery;
+
+  window.barbershopSubmitBooking = function (payload) {
+    if (bookingDelivery.formspreeEndpoint) {
+      var body = new FormData();
+      body.append('date', payload.date);
+      body.append('time', payload.time);
+      body.append('name', payload.name);
+      body.append('phone', payload.phone);
+      body.append('_subject', 'Запись — Бородинский');
+      body.append('source', 'barbershop-landing');
+
+      return fetch(bookingDelivery.formspreeEndpoint, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: body
+      }).then(function (response) {
+        if (!response.ok) {
+          throw new Error('Booking request failed: ' + response.status);
+        }
+        return { ok: true, channel: 'formspree' };
+      });
+    }
+
+    if (bookingDelivery.mailto) {
+      var subject = 'Запись — Бородинский';
+      var lines = [
+        'Дата: ' + payload.date,
+        'Время: ' + payload.time,
+        'Имя: ' + payload.name,
+        'Телефон: ' + payload.phone
+      ];
+      window.location.href =
+        'mailto:' + bookingDelivery.mailto +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(lines.join('\n'));
+      return Promise.resolve({ ok: true, channel: 'mailto' });
+    }
+
+    var configError = new Error('Booking delivery is not configured');
+    configError.code = 'config';
+    return Promise.reject(configError);
   };
 
   if (bookingForm) {
@@ -280,22 +326,40 @@
         phone: bookingForm.elements.phone.value.trim()
       };
 
+      var submitButton = bookingForm.querySelector('button[type="submit"]');
+      if (submitButton) {
+        submitButton.disabled = true;
+      }
+      if (status) {
+        status.textContent = 'Отправляем заявку…';
+        status.hidden = false;
+      }
+
       Promise.resolve(window.barbershopSubmitBooking(payload))
-        .then(function () {
+        .then(function (result) {
           if (status) {
             status.textContent =
-              'Заявка принята. Мы свяжемся с вами для подтверждения.';
+              result && result.channel === 'mailto'
+                ? 'Открыли ваш почтовый клиент с готовой заявкой — отправьте письмо, и мы подтвердим запись.'
+                : 'Заявка принята. Мы свяжемся с вами для подтверждения.';
             status.hidden = false;
             status.classList.add('is-success');
           }
           bookingForm.reset();
         })
-        .catch(function () {
+        .catch(function (error) {
           if (status) {
             status.textContent =
-              'Не удалось отправить заявку. Попробуйте ещё раз позже.';
+              error && error.code === 'config'
+                ? 'Онлайн-запись временно недоступна — позвоните нам: +7 (495) 666-02-66.'
+                : 'Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам: +7 (495) 666-02-66.';
             status.hidden = false;
             status.classList.add('is-error');
+          }
+        })
+        .then(function () {
+          if (submitButton) {
+            submitButton.disabled = false;
           }
         });
     });
