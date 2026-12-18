@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
 	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 
 	<link href="https://fonts.googleapis.com/css?family=PT+Sans+Narrow:400,700&amp;subset=cyrillic" rel="stylesheet">
 
-	<title>Барбершоп</title>
+	<title>Барбершоп «Бородинский»</title>
 	<link rel="stylesheet" href="style/normalize.css">
 	<link rel="stylesheet" href="style/style.css">
 </head>
@@ -67,12 +68,12 @@
 				<a href="#" class="button">все новости</a>
 			</section>
 
-			<section class="galary">
+			<section class="galary" aria-label="Фотогалерея">
 				<h3>Фотогалерея</h3>
-				<img class="galary-photos" src="img/studio.jpg" alt="фото">
+				<img class="galary-photos" src="img/studio.jpg" alt="Интерьер барбершопа Бородинский">
 				<div class="buttons-galary">
-					<button class="button btn-prew">назад</button>
-					<button class="button btn-next">вперед</button>
+					<button type="button" class="button btn-prew" aria-label="Предыдущее фото">назад</button>
+					<button type="button" class="button btn-next" aria-label="Следующее фото">вперед</button>
 				</div>
 			</section>
 		</div>
@@ -87,28 +88,33 @@
 				<p>ВРЕМЯ РАБОТЫ: <br> 
 				ПН—ПТ: С 10:00 ДО 22:00 <br>
 				СБ—ВС: С 10:00 ДО 19:00</p>
-				<a class="button contacts-info-btn" href="#">как проехать</a>
+				<a class="button contacts-info-btn" href="#map" data-open-map>как проехать</a>
 				<a class="button contacts-info-btn" href="#">обратная связь</a>
 			</section>
 
 			<section class="form-record">
-				<form>
+				<form id="booking-form" name="booking" method="post" action="#" novalidate>
 					<h3>Записаться</h3>
 					<p>УКАЖИТЕ ЖЕЛАЕМУЮ ДАТУ И ВРЕМЯ И МЫ СВЯЖЕМСЯ <br> С ВАМИ ДЛЯ ПОДТВЕРЖДЕНИЯ</p>
+					<p id="booking-form-status" class="form-status" role="status" aria-live="polite" hidden></p>
 					<div class="input-form">
-						<label for="date"><span class="lebel-form">дата</span> 
-							<input type="text" id="date" placeholder="08.10.2017">
+						<label for="date"><span class="lebel-form">дата</span>
+							<input type="text" id="date" name="date" placeholder="08.10.2017" required autocomplete="off" aria-describedby="date-error">
+							<span id="date-error" class="field-error" hidden></span>
 						</label>
 						<label for="time"><span class="lebel-form">время</span>
-							<input type="text" id="time" placeholder="10:00">
+							<input type="text" id="time" name="time" placeholder="10:00" required autocomplete="off" aria-describedby="time-error">
+							<span id="time-error" class="field-error" hidden></span>
 						</label>
 						<label for="username"><span class="lebel-form">ваше имя</span>
-							<input type="text" id="username" placeholder="Введите ваше имя">
+							<input type="text" id="username" name="name" placeholder="Введите ваше имя" required autocomplete="name" aria-describedby="username-error">
+							<span id="username-error" class="field-error" hidden></span>
 						</label>
 						<label for="user-tel"><span class="lebel-form">телефон</span>
-							<input type="tel" id="user-tel" placeholder="+7 123 456-78-90">
+							<input type="tel" id="user-tel" name="phone" placeholder="+7 123 456-78-90" required autocomplete="tel" aria-describedby="user-tel-error">
+							<span id="user-tel-error" class="field-error" hidden></span>
 						</label>
-						<button class="button form-record-btn">отправить</button>
+						<button type="submit" class="button form-record-btn">отправить</button>
 					</div>
 				</form>
 			</section>
@@ -121,7 +127,7 @@
 			<p class="contacts">
 				БАРБЕРШОП «БОРОДИНСКИЙ» <br>
 				АДРЕС: Г. САНКТ-ПЕТЕРБУРГ, УЛ. Б. КОНЮШЕННАЯ, Д. 19/8 <br>
-				<a href="#">КАК НАС НАЙТИ?</a> <br>
+				<a href="#map" data-open-map>КАК НАС НАЙТИ?</a> <br>
 				телефон: +7 (495) 666-02-66 
 			</p>
 			<div class="footer-social">
@@ -139,32 +145,33 @@
 			</div>
 		</div>
 	</footer>	
-	<section class="login-form">
-		<span class="close-btn"></span>
-		<form>
-			<h2>Личный кабинет</h2>	
+	<section class="login-form" role="dialog" aria-modal="true" aria-labelledby="login-title">
+		<button type="button" class="close-btn" aria-label="Закрыть окно входа"></button>
+		<form action="#" method="post" onsubmit="return false;">
+			<h2 id="login-title">Личный кабинет</h2>
 			<label for="login"><span>Введите пожалуйста свой логин и пароль</span>
 				<div class="login-modal">
-					<input type="text" id="login" placeholder="ЛОГИН">
+					<input type="text" id="login" name="login" placeholder="ЛОГИН" autocomplete="username">
 				</div>
 			</label>
 			<div class="password-modal">
-				<input type="password" id="password" placeholder="ПАРОЛЬ">
-			</div>	
+				<input type="password" id="password" name="password" placeholder="ПАРОЛЬ" autocomplete="current-password">
+			</div>
 			<label class="login-checkbox">
-					<input class="visually-hidden" type="checkbox">
+					<input class="visually-hidden" type="checkbox" name="remember">
 					<span class="checkbox-indicator"></span>
 				запомните меня
-			</label>	
+			</label>
 			<a href="#">я забыл пароль</a>
-			<button>войти</button>
+			<button type="submit">войти</button>
 		</form>
 	</section>
 
-	<section class="map visually-hidden">
-		<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d24136814.605263654!2d46.920554282641554!3d45.487300449084884!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sru!2sua!4v1457700436052" width="300" height="300" allowfullscreen></iframe>	
+	<section id="map" class="map" role="dialog" aria-modal="true" aria-label="Карта проезда к барбершопу">
+		<button type="button" class="close-btn" aria-label="Закрыть карту"></button>
+		<iframe title="Карта: Санкт-Петербург, Большая Конюшенная улица, 19/8" width="766" height="560" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 	</section>
-	<div class="bg-color visually-hidden"></div>
+	<div class="bg-color visually-hidden" aria-hidden="true"></div>
 	<script type="text/javascript"
 	src="jscript/script.js"></script>
 </body>

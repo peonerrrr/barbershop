@@ -212,7 +212,8 @@ html{
 	width: 286px;
 	height: 164px;
 	margin-bottom: 35px;
-
+	object-fit: cover;
+	display: block;
 }
 .buttons-galary{
 	display: flex;
@@ -267,6 +268,43 @@ html{
 	width: 100%;
 	font-size: 14px;
 	line-height: 24px;
+}
+.input-form label {
+	display: block;
+	width: 140px;
+}
+.input-form input.is-invalid {
+	outline-color: #b00020;
+}
+.field-error {
+	display: block;
+	min-height: 1.2em;
+	margin: -8px 0 8px;
+	padding-left: 2px;
+	font-size: 12px;
+	line-height: 16px;
+	color: #b00020;
+	text-transform: none;
+	font-weight: 400;
+}
+.field-error[hidden] {
+	display: none;
+}
+.form-status {
+	margin: 0 0 16px;
+	font-size: 14px;
+	line-height: 20px;
+	text-transform: none;
+	font-weight: 700;
+}
+.form-status.is-error {
+	color: #b00020;
+}
+.form-status.is-success {
+	color: #1b6b2a;
+}
+.form-status[hidden] {
+	display: none;
 }
 .main-content{
 	margin-bottom: 65px;
@@ -390,12 +428,15 @@ b{
 }
 .close-btn {
 	position: absolute;
-	top:0;
+	top: 0;
 	right: -25px;
-	width: 17px;
-	height: 17px;
-	padding-right: 5px;	
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	border: 0;
+	background: transparent;
 	cursor: pointer;
+	z-index: 2;
 }
 .close-btn:hover::after,
 .close-btn:hover::before {
@@ -510,8 +551,7 @@ b{
 }
 .login-form-bg {
 	background-color: #000;
-
-	opacity: 0.4;
+	opacity: 0.5;
 }
 .hidden {
 	display: none;
@@ -528,5 +568,48 @@ b{
 
 	background-color: #000;
 	opacity: 0.5;
-	z-index: 0;
+	z-index: 10;
+}
+.login-form.show,
+.map.show {
+	z-index: 11;
+}
+.map {
+	display: none;
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	width: 766px;
+	max-width: calc(100vw - 40px);
+	height: 560px;
+	max-height: calc(100vh - 40px);
+	margin-left: -383px;
+	margin-top: -280px;
+	padding: 0;
+	background-color: #f8f5f2;
+	border: 7px solid #fff;
+	box-sizing: border-box;
+}
+.map.show {
+	display: block;
+}
+.map iframe {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+.map .close-btn {
+	right: -30px;
+	top: -5px;
+}
+@media (max-width: 820px) {
+	.map {
+		left: 20px;
+		right: 20px;
+		width: auto;
+		margin-left: 0;
+		height: 70vh;
+		margin-top: -35vh;
+	}
 }
