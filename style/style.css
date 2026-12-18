@@ -241,9 +241,12 @@ html{
 	font-size: 14px;
 	line-height: 22px;
 }
-.contacts-info a[href^="tel:"] {
+.contacts-info a[href^="tel:"]:not(.button) {
 	color: inherit;
 	text-decoration: underline;
+}
+.contacts-info a.button[href^="tel:"] {
+	color: #fff;
 }
 .social-soon {
 	display: block;
@@ -441,7 +444,8 @@ b{
 	left: 50%;
 	margin-left: -230px;
 	margin-top: -192px;
-	overflow: auto;
+	/* Keep overflow visible so .close-btn (outside the panel) stays hit-testable */
+	overflow: visible;
 	color: #000;	
 	background-color: #fff;
 }
@@ -631,6 +635,10 @@ b{
 		height: 70vh;
 		margin-top: -35vh;
 	}
+	.map .close-btn {
+		right: 8px;
+		top: 8px;
+	}
 	.login-form {
 		left: 20px;
 		right: 20px;
@@ -638,6 +646,10 @@ b{
 		margin-left: 0;
 		height: auto;
 		margin-top: -192px;
+	}
+	.login-form .close-btn {
+		right: 12px;
+		top: 12px;
 	}
 	.login-form input[type="text"],
 	.login-form input[type="password"] {
@@ -671,14 +683,27 @@ b{
 		flex-basis: 260px;
 		margin-bottom: 40px;
 	}
+	/* Block layout avoids flex + replaced-image height cyclic minify,
+	   which let #price overlap gallery prev/next on tablet widths. */
+	.wrapper-index {
+		display: block;
+	}
 	.wrapper-index .center {
-		flex-direction: column;
-		align-items: stretch;
+		display: block;
+		margin-left: auto;
+		margin-right: auto;
 	}
 	.center section {
-		flex-basis: auto;
+		display: block;
+		width: auto;
+		max-width: none;
 		padding-left: 40px;
 		padding-right: 40px;
+		box-sizing: border-box;
+	}
+	.galary {
+		position: relative;
+		z-index: 1;
 	}
 	.main-footer .center {
 		flex-direction: column;
@@ -701,6 +726,8 @@ b{
 	}
 	.buttons-galary {
 		max-width: 100%;
+		position: relative;
+		z-index: 1;
 	}
 }
 
@@ -737,13 +764,10 @@ b{
 		line-height: 32px;
 		padding-top: 28px;
 	}
-	.close-btn {
-		right: 0;
-		top: -28px;
-	}
+	.login-form .close-btn,
 	.map .close-btn {
-		right: 0;
-		top: -28px;
+		right: 12px;
+		top: 12px;
 	}
 	.login-form {
 		margin-top: -40vh;
